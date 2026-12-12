@@ -37,6 +37,11 @@ alone:
 - `weigh-plans`: two or three plans, one pick
 - `step-back`: honest read on the finished change
 
+## Dependabot
+
+`/clear-dependabot owner/repo` works through that repo's Dependabot PRs one at a time:
+rebase, wait for green, ask you, merge, then watch GitHub Actions before the next.
+
 ## Contributing
 
 Agents on either machine open a pull request against `main`; the owner
