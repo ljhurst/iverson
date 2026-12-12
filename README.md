@@ -22,6 +22,11 @@ aside first.
 - Cursor: there is no global `AGENTS.md`; paste the rules into Cursor's user
   rules.
 
+## Writing
+
+`/plain-writing` makes issues, PR descriptions, commit bodies and summaries readable in
+one pass. It runs only when called by name.
+
 ## Dev loop
 
 Say "implement issue N" and `implement-issue` runs the loop: read, ask, weigh plans,
