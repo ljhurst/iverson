@@ -9,6 +9,7 @@ reviewed repo. Personal learnings only; nothing employer-specific.
 ./install.sh          # each tool whose home directory exists
 ./install.sh cursor   # Cursor only
 ./install.sh claude   # Claude Code only
+./install.sh cursor step-back   # one skill, Cursor only
 ```
 
 Symlinks each `skills/<name>/` into `~/.claude/skills`, `~/.cursor/skills`,

@@ -4,30 +4,37 @@ set -euo pipefail
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 main() {
-  local targets target skill
-  targets="$(parse_targets "$@")"
-  for target in $targets; do
-    for skill in "$repo_dir"/skills/*/; do
+  local targets=() skills=() detected target skill
+  parse_args "$@"
+  if ((${#targets[@]} == 0)); then
+    detected="$(detect_targets)"
+    while read -r target; do
+      targets+=("$target")
+    done <<<"$detected"
+  fi
+  if ((${#skills[@]} == 0)); then
+    skills=("$repo_dir"/skills/*/)
+  fi
+  for target in "${targets[@]}"; do
+    for skill in "${skills[@]}"; do
       link_skill "${skill%/}" "$(skills_dir_for "$target")"
     done
   done
 }
 
-parse_targets() {
+# Fills the caller's targets and skills arrays.
+parse_args() {
   local arg
-  if (($# == 0)); then
-    detect_targets
-    return
-  fi
   for arg in "$@"; do
-    case "$arg" in
-    claude | cursor) echo "$arg" ;;
-    *)
-      echo "error: unknown target '$arg'" >&2
+    if [[ "$arg" == claude || "$arg" == cursor ]]; then
+      targets+=("$arg")
+    elif [[ -n "$arg" && -d "$repo_dir/skills/$arg" ]]; then
+      skills+=("$repo_dir/skills/$arg")
+    else
+      echo "error: '$arg' is neither a target nor a skill" >&2
       usage
       return 1
-      ;;
-    esac
+    fi
   done
 }
 
@@ -65,9 +72,10 @@ link_skill() {
 
 usage() {
   cat >&2 <<'EOF'
-usage: install.sh [claude] [cursor]
+usage: install.sh [claude] [cursor] [skill...]
 
 With no targets, installs for each tool whose home directory exists.
+With no skills, installs every skill under skills/.
 EOF
 }
 
